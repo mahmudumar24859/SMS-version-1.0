@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock title %}
+
+{% block content %}
+
+<h1>Users in {{ department_name }}</h1>
+    <ul>
+        {% for user in users_in_department %}
+            <li>{{ user.username }} - {{ user.get_full_name }}</li>
+        {% empty %}
+            <li>No users in this department.</li>
+        {% endfor %}
+    </ul>
+
+{% endblock %}

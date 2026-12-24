@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+{% block title %} Assesment Result | SAGA SMS {% endblock title %}
+
+{% block content %}
+
+<div id="input-nav"><a href="{% url 'home' %}" class="primary1">Home</a> <i>&rsaquo;</i> Assesment Results</div>
+
+{% if messages %}
+    {% for message in messages %}
+        {% if message.tags == 'error' %}
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i>{{ message }}
+            </div>
+        {% else %}
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>{{ message }}
+            </div>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+<div class="title-1"><i class="fa fa-spell-check"></i>Assesment Results</div>
+<div class="title-line"></div>
+
+<center>{{ student.student.department }} Result</center>
+
+<div class="table-responsive p-0 px-2 mt-3">
+  <div class="table-title"><u>First Term:</u></div>
+  <table class="table table-light">
+    <thead>
+      <tr>
+        <th>S/N</th>
+        <th>Subject Title</th>
+        <th>Subject Code</th>
+        <th>Continues Assesment</th>
+        <th>Exam</th>
+        <th>Position</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    {% for subject in subjects %}
+    {% if subject.subject.term == "First" %}
+    <tbody>
+      <tr class="{% if forloop.counter|divisibleby:2 %}bg-gray{% endif %}">
+        <td>{{ forloop.counter }}</td>
+        <td><a href="{{ subject.subject.get_absolute_url }}">{{ subject.subject.title }}</a></td>
+        <td>{{ subject.subject.code }}</td>
+        <td>{{ subject.c_a }}</td>
+        <td>{{ subject.exam }}</td>
+        <td>{{ subject.position }}</td>
+        {% if subject.total >= 50 %}
+        <td class="success"><i class="fas fa-check-circle"></i> {{ subject.total }}</td>
+        {% else %}
+        <td class="danger"><i class="fas fa-exclamation-circle"></i> {{ subject.total }}</td>
+        {% endif %}
+      </tr>
+    </tbody>
+    {% endif %}
+    {% endfor %}
+  </table>
+  </div>
+
+  <div class="table-responsive p-3 mt-3">
+    <div class="table-title"><u>Second Term:</u></div>
+    <table class="table table-light">
+    <thead>
+      <tr>
+        <th>S/N</th>
+        <th>Subject Title</th>
+        <th>Subject Code</th>
+        <th>Continues Assesment</th>
+        <th>Exam </th>
+        <th>Position </th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    {% for subject in subjects %}
+    {% if subject.subject.term == "Second" %}
+    <tbody>
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td><a href="{{ subject.subject.get_absolute_url }}">{{ subject.subject.title }}</a></td>
+        <td>{{ subject.subject.code }}</td>
+        <td>{{ subject.c_a }}</td>
+        <td>{{ subject.exam }}</td>
+        <td>{{ subject.position }}</td>
+        {% if subject.total >= 50 %}
+        <td class="success"><i class="fas fa-check-circle"></i> {{ subject.total }}</td>
+        {% else %}
+        <td class="danger"><i class="fas fa-exclamation-circle"></i> {{ subject.total }}</td>
+        {% endif %}
+      </tr>
+    </tbody>
+    {% endif %}
+    {% endfor %}
+  </table>
+</div>
+
+  <div class="table-responsive p-3 mt-3">
+    <div class="table-title"><u>Third Term:</u></div>
+    <table class="table table-light">
+    <thead>
+      <tr>
+        <th>S/N</th>
+        <th>Subject Title</th>
+        <th>Subject Code</th>
+        <th>Continues Assesment</th>
+        <th>Exam</th>
+        <th>Position</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    {% for subject in subjects %}
+    {% if subject.subject.term == "Third" %}
+    <tbody>
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td><a href="{{ subject.subject.get_absolute_url }}">{{ subject.subject.title }}</a></td>
+        <td>{{ subject.subject.code }}</td>
+        <td>{{ subject.c_a }}</td>
+        <td>{{ subject.exam }}</td>
+        <td>{{ subject.position }}</td>
+        {% if subject.total >= 50 %}
+        <td class="success"><i class="fas fa-check-circle"></i> {{ subject.total }}</td>
+        {% else %}
+        <td class="danger"><i class="fas fa-exclamation-circle"></i> {{ subject.total }}</td>
+        {% endif %}
+      </tr>
+    </tbody>
+    {% endif %}
+    {% endfor %}
+  </table>
+</div>
+
+<br>
+{% endblock %}

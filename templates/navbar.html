@@ -1,0 +1,38 @@
+<div id="top-navbar">
+	<div class="container">
+		<div class="nav-wrapper">
+
+			<div class="toggle-btn" onclick="toggleSidebar()">
+				<i class="fas fa-bars"></i>
+			</div>
+
+			<div class="dropdown">
+				<button class="btn btn-sm dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown"
+					aria-haspopup="true" aria-expanded="false">
+					<img class="profile-pic" src="{{ request.user.picture.url }}">
+				</button>
+				<div class="dropdown-menu" style="min-width: 14rem !important;" aria-labelledby="dropdownMenuButton">
+					<p class="container text-muted-xs text-center">
+						Last login: {{ request.user.last_login|date }}</p>
+					{% if request.user.is_lecturer or request.user.is_student %}
+					<a class="dropdown-item" href="{% url 'user_subject_list' %}"><i class="fas fa-book"></i>My
+						Subjects</a>
+					{% endif %}
+					{% if request.user.is_superuser %}
+					<a class="dropdown-item" href="{% url 'admin_panel' %}"><i class="fas fa-user-tie"></i>Admin
+						Panel</a>
+					{% endif %}
+					<a class="dropdown-item" href="{% url 'profile' %}"><i class="fas fa-user"></i>Profile</a>
+					<hr>
+					<div style="display: flex; justify-content: center; align-items: center;">
+					    <form action="{% url 'logout' %}" method="post">
+                            {% csrf_token %}
+                            <button class="btn btn-secondary" type="submit"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                        </form>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

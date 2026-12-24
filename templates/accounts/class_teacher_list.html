@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock title %}
+
+{% block content %}
+
+<div id="input-nav"><a href="{% url 'home' %}" class="primary1">Home</a> <i>&rsaquo;</i> Sectional Teachers</div>
+
+{% if request.user.is_superuser %}
+<a class="add-button" href="{% url 'add_class_teacher' %}"><i class="fas fa-plus"></i>Add Class Teacher</a>
+<a class="add-button" href="{% url 'remove_class_teacher_from_department' %}"><i class="fas fa-minus"></i>Remove Class Teacher</a>
+<a class="add-button" href="{% url 'change_class_teacher_department' %}"><i class="fas fa-trash"></i>Change Class Teacher</a> <br>
+{% endif %}
+
+<div class="title-1"><i class="fas fa-user-graduate"></i>Class Teachers List</div>
+<div class="title-line"></div>
+
+{% if messages %}
+    {% for message in messages %}
+        {% if message.tags == 'error' %}
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i>{{ message }}
+            </div>
+        {% else %}
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>{{ message }}
+            </div>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+<div class="table-responsive table-shadow table-light table-striped m-0 mt-5">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>S/N</th>
+                <th> ID No. </th>
+                <th> Full Name </th>
+                <th> Class </th>
+                {% if request.user.is_superuser %}
+                <th> Action </th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in object_list %}
+            <tr>
+                <td> {{ forloop.counter }}.</td>
+                <td>{{ i.teacher.username }} </td>
+                <td><a href="{% url 'profile_single' i.teacher.id %}">{{ i.teacher.get_full_name }}</a></td>
+                <td>{{ i.department }} </td>
+                {% if request.user.is_superuser %}
+                <td>
+                    <div class="update-delete">
+                        <a href="{% url 'class_teacher_edit' i.teacher.pk %}" class="update" title="Edit"><i class="fas fa-edit"></i></a>
+                    </div>
+                </td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock content %}

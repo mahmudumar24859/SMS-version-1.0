@@ -1,0 +1,8 @@
+<h1>Student List</h1>
+<ul>
+  {% for student in students %}
+    <li>
+      <a href="{% url 'generate_pdf' student.id %}">Generate PDF for {{ student.student.username }}</a>
+    </li>
+  {% endfor %}
+</ul>

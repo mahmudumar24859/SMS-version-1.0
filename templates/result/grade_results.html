@@ -1,0 +1,268 @@
+{% extends 'base.html' %}
+{% block title %} Grade Result | SAGA SMS {% endblock title %}
+
+{% block content %}
+
+<div id="input-nav"><a href="{% url 'home' %}" class="primary1">Home</a> <i>></i> Grade Results</div>
+
+{% if messages %}
+    {% for message in messages %}
+        {% if message.tags == 'error' %}
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i>{{ message }}
+            </div>
+        {% else %}
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>{{ message }}
+            </div>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+<div class="title-1"><i class="fas fa-table"></i>Grade Results</div>
+<div class="title-line"></div>
+
+<center>{{ student.student.department }} Result</center>
+
+<style>
+  .session-wrapper{position: relative;}
+  .session{position: absolute; top: -15px; right: 25px;}
+</style>
+<br>
+
+<div class="table-responsive p-0 mt-3">
+  <div class="table-title"><u>First Term:</u></div>
+  <table class="table table-light">
+    <thead>
+      <tr>
+        <th>S/N</th>
+        <th>Subject Title</th>
+        <th>Subject Code</th>
+        <th>Grade</th>
+        <th>Comment</th>
+      </tr>
+    </thead>
+    {% for subject in subjects %}
+    {% if subject.subject.term == "First" %}
+    <tbody>
+      <tr class="{% if forloop.counter|divisibleby:2 %}bg-gray{% endif %}">
+        <th>{{ forloop.counter }}</th>
+        <td><a href="{{ subject.subject.get_absolute_url }}">{{ subject.subject.title }}</a></td>
+        <td>{{ subject.subject.code }}</td>
+        <td class="{% if subject.grade == 'F' %}danger{% else %}success{% endif %}">{{ subject.grade }}</td>
+        {% if subject.comment == 'PASS' %}
+          <td class="success"><i class="fas fa-check-circle"></i> PASS</td>
+        {% elif subject.comment == 'FAIL' %}
+          <td class="danger"><i class="fas fa-exclamation-circle"></i> FAIL</td>
+        {% else %}
+          <td></td>
+        {% endif %}
+
+      </tr>
+    </tbody>
+    {% endif %}
+    {% endfor %}
+
+    {% for result in results %}
+    {% if result.term == "First" %}
+    <tr style="background: #f3f2f2;">
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+    <tr class="bg-orange text-white">
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+    {% endif %}
+    {% endfor %}
+
+  </table>
+</div>
+  
+<div class="table-responsive p-0 px-2 mt-3">
+  <div class="table-title"><u>Second Term:</u></div>
+  <table class="table table-light">
+    <thead>
+      <tr>
+        <th>S/N</th>
+        <th>Subject Title</th>
+        <th>Subject Code</th>
+        <th>GRADE</th>
+        <th>Comment</th>
+      </tr>
+    </thead>
+    {% for subject in subjects %}
+    {% if subject.subject.term == "Second" %}
+    <tbody>
+      <tr>
+        <th>{{ forloop.counter }}</th>
+        <td><a href="{{ subject.subject.get_absolute_url }}">{{ subject.subject.title }}</a></td>
+        <td>{{ subject.subject.code }}</td>
+        
+        <td class="{% if subject.grade == 'F' %}danger{% else %}success{% endif %}">{{ subject.grade }}</td>
+        
+        {% if subject.comment == 'PASS' %}
+          <td class="success"><i class="fas fa-check-circle"></i> PASS</td>
+        {% elif subject.comment == 'FAIL' %}
+          <td class="danger"><i class="fas fa-exclamation-circle"></i> FAIL</td>
+        {% else %}
+          <td></td>
+        {% endif %}
+
+      </tr>
+    </tbody>
+    {% endif %}
+    {% endfor %}
+    
+    {% for result in results %}
+    {% if result.term == "Second" %}
+    <tr style="background: #f3f2f2;">
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+    <tr style="background: #f3f2f2;">
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+    <tr style="background: #fd7e14; color: #fff;">
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+    {% endif %}
+    {% endfor %}
+
+  </table>
+</div>
+
+<br>
+<tbody>
+  {% for result in results %}
+  {% if result.term == "First" %}
+  <tr>
+    <th></th>
+    <th></th>
+  </tr>
+  <br>
+  {% elif result.term == "Second" %}
+    <tr>
+    <th></th>
+    <th></th>
+  </tr>
+  <br>
+  {% endif %}
+  {% endfor %}
+  <tr>
+    <th></th>
+    <th></th>
+  </tr>
+</tbody>
+<br>
+
+<div class="table-responsive p-0 px-2 mt-3">
+  <div class="table-title"><u>Third Term:</u></div>
+  <table class="table table-light">
+    <thead>
+      <tr>
+        <th>S/N</th>
+        <th>Subject Title</th>
+        <th>Subject Code</th>
+        <th>GRADE</th>
+        <th>Comment</th>
+      </tr>
+    </thead>
+    {% for subject in subjects %}
+    {% if subject.subject.term == "Third" %}
+    <tbody>
+      <tr>
+        <th>{{ forloop.counter }}</th>
+        <td><a href="{{ subject.subject.get_absolute_url }}">{{ subject.subject.title }}</a></td>
+        <td>{{ subject.subject.code }}</td>
+        
+        <td class="{% if subject.grade == 'F' %}danger{% else %}success{% endif %}">{{ subject.grade }}</td>
+        {% if subject.comment == 'PASS' %}
+          <td class="success"><i class="fas fa-check-circle"></i> PASS</td>
+        {% elif subject.comment == 'FAIL' %}
+          <td class="danger"><i class="fas fa-exclamation-circle"></i> FAIL</td>
+        {% else %}
+          <td></td>
+        {% endif %}
+
+      </tr>
+    </tbody>
+    {% endif %}
+    {% endfor %}
+    
+    {% for result in results %}
+    {% if result.term == "Third" %}
+    <tr style="background: #f3f2f2;">
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+    <tr style="background: #f3f2f2;">
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+    <tr style="background: #fd7e14; color: #fff;">
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+    {% endif %}
+    {% endfor %}
+
+  </table>
+</div>
+
+<br>
+<tbody>
+  {% for result in results %}
+  {% if result.term == "First" %}
+  <tr>
+    <th></th>
+    <th></th>
+  </tr>
+  <br>
+  {% elif result.term == "Third" %}
+    <tr>
+    <th></th>
+    <th></th>
+  </tr>
+  <br>
+  {% endif %}
+  {% endfor %}
+  <tr>
+    <th></th>
+    <th></th>
+  </tr>
+</tbody>
+<br>
+{% endblock %}

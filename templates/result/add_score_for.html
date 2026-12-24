@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock title %}
+{% load static %}
+
+{% block content %}
+
+<div id="input-nav"><a href="{% url 'home' %}" class="primary1">Home</a> <i>&rsaquo;</i>
+    <a href="{{ subject.get_absolute_url }}" class="primary1">{{ subject }}</a> <i>&rsaquo;</i> Manage Score</div>
+
+<div class="dropdown">
+    <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        {{ subject }}
+    </button>
+    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+        {% for subject in subjects %}
+            <a class="dropdown-item" href="{% url 'add_score_for' subject.id %}" title="{{ subject.code }}">{{ subject.title }}</a>
+        {% empty %}
+            <p class="dropdown-item"><i class="far fa-frown fa-1x"></i> No subject.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<h1>{{ myclass.teacher }}</h1>
+
+<div class="flex">
+    {% for i in myclass.student.all %}
+        <div class="flex"><a class="edit-btn" href="{{ i.get_absolute_url }}">{{ i }}</a></div>
+    {% endfor %}
+</div>
+
+<p class="title-1">Submit score for {{ subject }} Students</p>
+<div class="title-line"></div>
+<p class="program-description">{{ subject.summary }}</p>
+
+{% if messages %}
+    {% for message in messages %}
+        {% if message.tags == 'error' %}
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i>{{ message }}
+            </div>
+        {% else %}
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>{{ message }}
+            </div>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+<form action="" method="POST">
+    {% csrf_token %}
+    <div class="btn-flex">
+        <button id="myButton" onclick="myFunction()" title="Save Score" type="submit" class="btn btn-primary">Save</button>
+        <span id="mySpan" onclick="myFunction1()" title="Allow editing" class="btn btn-success"><i class="fas fa-pencil-alt"></i>Edit</span>
+        <a target="_blank" href="{% url 'result_sheet_pdf_view' id=subject.id %}">
+            <span data-toggle="tooltip" title="Print Result sheet" class="btn btn-warning">
+                <i class="far fa-file-pdf"></i>Generat PDF
+            </span>
+        </a>
+    </div>
+
+    <h4>{{ current_term }} Term <i class="info-text bg-danger">{{ current_session }}</i></h4>
+    <div class="table-responsive">
+        <table class="table table-light">
+            <thead>
+                <tr>
+                    <th>S/N</th>
+                    <th>Student</th>
+                    <th>Continues Assessment</th>
+                    <th>Exam</th>
+                    <th>Total</th>
+                    <th>Position</th>
+                    <th>Grade</th>
+                    <th>Comment</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <!-- <td><a href="{{ student.student.student.get_absolute_url }}">{{ student.student.student.username }}</a></td> -->
+                    <td>{{ student.student.student.get_full_name }} ({{ student.student.student.username }})</td>
+                    <td>
+                        <input id="c_a" type="float" name="{{ student.id }}" value="{{ student.c_a }}" width="20px">
+                    </td>
+                    <td>
+                        <input id="exam" type="float" name="{{ student.id }}" value="{{ student.exam }}">
+                    </td>
+                    <td>{{ student.total }}</td>
+                    <td>
+                        {{ student.position }}
+                    </td>
+
+                    <td class="{% if student.grade == 'F' %}danger{% else %}success{% endif %}">{{ student.grade }}</td>
+                    <td class="success"><i class="fas fa-check-circle"></i> {{ student.comment }}</td>
+                    <td class="danger"><i class="fas fa-exclamation-circle"></i> {{ student.comment }}</td>
+
+                    {% empty %}
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>
+                            <span class="text-danger">
+                                <i class="far fa-frown"></i> No Student.
+                            </span>
+                        </td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</form>
+//   <script>
+//     function myFunction() {
+//         // Disable the button
+//         document.getElementById("myButton").disabled = true;
+
+//         };
+//         function myFunction1() {
+//         // Disable the span by setting pointer-events to none
+//         document.getElementById("mySpan").style.pointerEvents = "none";
+
+//     }
+// </script>
+
+{% endblock content %}

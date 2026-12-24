@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock title %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% block content %}
+<div id="input-nav"><a href="{% url 'home' %}" class="primary1">Home</a> <i>&rsaquo;</i> 
+    <a href="{% url 'class_teachers' %}" class="primary1">Class Teacher</a> <i>&rsaquo;</i> Remove</div>
+<br>
+
+{% if messages %}
+    {% for message in messages %}
+        {% if message.tags == 'error' %}
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i>{{ message }}
+            </div>
+        {% else %}
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>{{ message }}
+            </div>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <div class="card">
+            <p class="form-title">Class Teacher Remove Form</p>
+            <div class="p-3">
+                <form action="" method="POST">{% csrf_token %}
+                    <!-- {{ form|crispy }} -->
+                        <div class="form-group">
+                            {{ form.class_teacher.label_tag }}{{ form.class_teacher }}
+                            <span class="danger">{{ form.class_teacher.errors }}</span>
+                        </div>
+
+                    <input class="btn btn-outline-primary" type="submit" value="Remove">
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock content %}

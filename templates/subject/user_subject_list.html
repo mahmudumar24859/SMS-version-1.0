@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% block title %} My Subjects | SAGA SMS{% endblock title %}
+{% load static %}
+
+{% block content %}
+
+<div id="input-nav"><a href="{% url 'home' %}" class="primary1">Home</a> <i>&rsaquo;</i> My Subjects</div>
+
+{% if request.user.is_student %}
+    <div class="title-1">{{ student.department.title }}</div>
+    <div class="title-line"></div>
+    {% if student.department.summary %}
+        <p class="program-description">{{ student.department.summary }}</p>
+    {% endif %}
+{% endif %}
+
+{% if request.user.is_lecturer %}
+    <div class="title-1">My Subjects</div>
+    <div class="title-line"></div>
+{% endif %}
+
+{% if messages %}
+    {% for message in messages %}
+        {% if message.tags == 'error' %}
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i>{{ message }}
+            </div>
+        {% else %}
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>{{ message }}
+            </div>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+{% if request.user.is_student %}
+<div class="table-responsive p-3 mt-3">
+    <div class="table-title"><u>Taken Subjects:</u></div>
+    <div class="table-shadow">
+        <table class="table table-light">
+            <thead>
+                <tr>
+                    <th>S/N</th>
+                    <th> Subject Name </th>
+                    <th> Subject Code </th>
+                    <th> Year </th>
+                    <!--<th> Term </th>-->
+                    <th> Current Term </th>
+                    <th> Taken </th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for subject in taken_subjects %}
+                <tr>
+                    <td>{{ forloop.counter }}.</td>
+                    <td><a href="{{ subject.get_absolute_url }}">
+                        {{ subject.subject.title }}</a></td>
+                    <td>{{ subject.subject.code }}</td>
+                    <td>{{ subject.subject.year }}</td>
+                    <!--<td>{{ subject.subject.term }}</td>-->
+                    <th>
+                        {% if subject.coursubjectse.is_current_term == False %}
+                        <i class="fas fa-times-circle fa-1-5x danger"></i>
+                        {% else %}
+                        <i class="fas fa-check-circle"></i>
+                        {% endif %}
+                    </th>
+                    <td class="success">
+                        <i class="fas fa-check-circle"></i> Taken
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+<div class="table-responsive p-3">
+    <div class="table-title"><u>All Subjects:</u></div>
+    <div class="table-shadow">
+        <table class="table table-light">
+            <thead>
+                <tr>
+                    <th>S/N</th>
+                    <th> Subject Name </th>
+                    <th> Subject Code </th>
+                    <th> Year </th>
+                    <th> Term </th>
+                    <th> Current Term </th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for subject in subjects %}
+                <tr>
+                    <td>{{ forloop.counter }}.</td>
+                    <td><a href="{{ subject.get_absolute_url }}">
+                        {{ subject.title }}</a></td>
+                    <td>{{ subject.code }}</td>
+                    <td>{{ subject.year }}</td>
+                    <td>{{ subject.term }}</td>
+                    <th>
+                        {% if subject.is_current_term == False %}
+                        <i class="fas fa-times-circle fa-1-5x danger"></i>
+                        {% else %}
+                        <i class="fas fa-check-circle"></i>
+                        {% endif %}
+                    </th>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% if subjects.paginator.page_range|length > 1 %}
+<div class="content-center">
+    <div class="pagination">
+        <a href="?page=1">&laquo;</a>
+        {% for i in subjects.paginator.page_range %}
+            {% if i == subjects.number %}
+                <a class="pagination-active" href="?page={{ i }}"><b>{{ i }}</b></a>
+            {% else %}
+                <a href="?page={{ i }}">{{ i }}</a>
+            {% endif %}
+        {% endfor %}
+        <a href="?page={{ subjects.paginator.num_pages }}">&raquo;</a>
+    </div>
+</div>
+{% endif %}
+
+{% endblock content %}

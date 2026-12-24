@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock title %}
+
+{% block content %}
+
+<div id="input-nav"><a href="{% url 'home' %}" class="primary1">Home</a> <i>&rsaquo;</i> Students</div>
+
+{% if request.user.is_superuser %}
+<a class="add-button" href="{% url 'add_student' %}"><i class="fas fa-plus"></i>Add Student</a>
+{% endif %}
+
+<div class="title-1"><i class="fas fa-user-graduate"></i>Students List</div>
+<div class="title-line"></div>
+
+{% if messages %}
+    {% for message in messages %}
+        {% if message.tags == 'error' %}
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i>{{ message }}
+            </div>
+        {% else %}
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>{{ message }}
+            </div>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+<!-- Add a search bar for filtering students -->
+<div class="row mb-3">
+    <div class="col-md-4">
+        <input type="text" id="student-search" class="form-control" placeholder="Search by Admission No, Name or Email...">
+    </div>
+</div>
+
+<div class="table-responsive table-shadow table-light table-striped m-0 mt-5">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>S/N</th>
+                <th> ID No. </th>
+                <th> Full Name </th>
+                <th> Email </th>
+                <th> Class </th>
+                {% if request.user.is_superuser %}
+                <th> Action </th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody id="students-list">
+            {% for student in object_list %}
+            <tr class="student-row">
+                <td>{{ forloop.counter }}.</td>
+                <td class="student-id">{{ student.student.username }}</td>
+                <td class="student-name">
+                    <a href="{% url 'profile_single' student.student.pk %}">{{ student.student.get_full_name }}</a>
+                </td>
+                <td class="student-email">{{ student.student.email }}</td>
+                <td>{{ student.student.department }}</td>
+
+                {% if request.user.is_superuser %}
+                <td>
+                    <div class="update-delete">
+                        <a href="{% url 'student_edit' student.student.pk %}" class="update" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                    </div>
+                </td>
+                {% endif %}
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center text-danger">
+                    <i class="far fa-frown"></i> No Students.
+                    {% if request.user.is_superuser %}
+                    <a href="{% url 'add_student' %}" class="primary">Add Student Now</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- JavaScript for Search functionality -->
+<script>
+    document.getElementById('student-search').addEventListener('input', function () {
+        var searchQuery = this.value.toLowerCase();
+        var studentRows = document.querySelectorAll('.student-row');
+        
+        studentRows.forEach(function (row) {
+            var studentId = row.querySelector('.student-id').textContent.toLowerCase();
+            var studentName = row.querySelector('.student-name').textContent.toLowerCase();
+            var studentEmail = row.querySelector('.student-email').textContent.toLowerCase();
+
+            // Check if the search query matches any of the student's fields (ID, name, or email)
+            if (studentId.includes(searchQuery) || studentName.includes(searchQuery) || studentEmail.includes(searchQuery)) {
+                row.style.display = '';  // Show the row if it matches
+            } else {
+                row.style.display = 'none';  // Hide the row if it doesn't match
+            }
+        });
+    });
+</script>
+
+{% endblock content %}

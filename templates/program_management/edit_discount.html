@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %} Edit Discount || SAGA SMS {% endblock %}
+{% block content %}
+
+<div class="title-line"></div><br>
+
+{% if messages %}
+    {% for message in messages %}
+        {% if message.tags == 'error' %}
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i>{{ message }}
+            </div>
+        {% else %}
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>{{ message }}
+            </div>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+<h2>Edit Discount for {{ discount.student.student.get_full_name }}</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+    <a href="{% url 'update_student_discount' discount.student.id %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %} SAGA SMS || School Fees Items Delete {% endblock %}
+{% block content %}
+<h2>Delete Fee Item</h2>
+<p>Are you sure you want to delete "{{ object.name }}"?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, delete</button>
+    <a href="{% url 'fee_items_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

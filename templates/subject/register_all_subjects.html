@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Register All Subjects{% endblock title %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% block content %}
+<div id="input-nav"><a href="{% url 'home' %}" class="primary1">Home</a> <i>&rsaquo;</i> 
+    <a href="" class="primary1">Subjects</a> <i>&rsaquo;</i> Register All Subjects</div>
+<br>
+<div class="title-1"><i class="fas fa-book"></i>Register All Subjects for a Class</div>
+<div class="title-line"></div><br>
+
+{% if messages %}
+    {% for message in messages %}
+        {% if message.tags == 'error' %}
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i>{{ message }}
+            </div>
+        {% else %}
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>{{ message }}
+            </div>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+<form action="{% url 'register_all_subjects' %}" method="POST">
+    {% csrf_token %}
+    <div class="form-group">
+        <label for="program">Select Class</label>
+        <select name="program" id="program" class="form-control">
+            <option value="">-- Select Class --</option>
+            {% for program in programs %}
+                <option value="{{ program.id }}">{{ program.title }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <center><input class="btn btn-outline-primary" type="submit" value="Register All Subjects"></center>
+</form>
+
+{% endblock content %}

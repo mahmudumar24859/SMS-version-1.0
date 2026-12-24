@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %} Add Score | SAGA SMS {% endblock title %}
+{% load static %}
+
+{% block content %}
+
+<div id="input-nav"><a href="{% url 'home' %}" class="primary1">Home</a> <i>&rsaquo;</i> Manage Score</div>
+
+{% if messages %}
+    {% for message in messages %}
+        {% if message.tags == 'error' %}
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i>{{ message }}
+            </div>
+        {% else %}
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>{{ message }}
+            </div>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+<br>
+<div class="title-1"><i class="fas fa-table"></i>Manage Score</div>
+<div class="title-line"></div><br>
+
+<div class="row">
+    <div class="col-md-8 p-0 mx-auto">
+        <p class="form-title">
+            {{ current_term }} Term - <i class="result-title">{{ current_session }}</i>
+        </p><br>
+        <div class="container">
+            <div class="content-center"><i class="far fa-frown fa-2x"></i> No subject selected.</div>
+
+            <div class="dropdown">
+                <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    Select Your Subject Here
+                </button>
+                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                    {% for subject in subjects %}
+                        <a class="dropdown-item" href="{% url 'add_score_for' subject.id %}" title="{{ subject.code }}">{{ subject.title }}</a>
+                    {% empty %}
+                        <p class="dropdown-item"><i class="far fa-frown fa-1x"></i> No subject.</p>
+                    {% endfor %}
+                </div>
+            </div>
+            <p>To manage score first select your subject in the buttom above.</p>
+        </div>
+    </div>
+</div>
+{% endblock content %}

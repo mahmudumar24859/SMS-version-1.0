@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="table-responsive table-shadow table-light table-striped m-0 mt-5">
+    <h3 style="text-align: center;">Student List</h3>
+    <form method="post" action="{% url 'department_student_list' %}">{% csrf_token %}
+        <label for="department">Select Class:</label>
+        <select name="department" id="department">
+            {% for department in departments %}
+                <option value="{{ department.id }}" {% if selected_department.id == department.id %}selected{% endif %}>
+                    {{ department.title }}
+                </option>
+            {% endfor %}
+        </select>
+        <button type="submit">Submit</button>
+    </form>
+    <form method="get" action="{% url 'download_all_student_reports' %}">
+        <input type="hidden" name="department_id" value="{{ selected_department.id }}">
+        <button type="submit" class="btn btn-primary">Download All Student Results</button>
+    </form>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>S/N</th>
+                <th>Term Result</th>
+                <th>Cummulative Result</th>
+                <th>Fullname</th>
+                <th>Total Score</th>
+                <th>Average</th>
+                <th>Position</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td><a href="{% url 'generate_student_report' student.id %}" target="_blank">{{ student.student.username }}</a></td>
+                <td><a href="{% url 'generate_cumulative_report_pdf' student.id %}" target="_blank">{{ student.student.username }}</a></td>
+                <td>{{ student.student.get_full_name }}</td>
+                <td>{{ student.total_score }}</td>
+                <td>{{ student.average_score|floatformat:2 }}</td>
+                <td>{{ student.position }}</td>
+            </tr>
+        {% endfor %}
+
+
+        </tbody>
+    </table>
+</div>
+{% endblock content %}

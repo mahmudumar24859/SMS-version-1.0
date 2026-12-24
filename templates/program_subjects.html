@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %} Subjects for {{ program.title }} | SAGA SMS {% endblock %}
+
+{% block content %}
+
+<br><br>
+<div class="row">
+    <div class="col-md-12 mx-auto">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title" style="text-align: center; font-weight: bolder;"> Subjects for {{ program.title }}</h5>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>S/N</th>
+                            <th>Subject</th>
+                            <th>PDF</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for subject in subjects %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ subject.title }}</td>
+                                <td><a href="{% url 'subject_cumulative_pdf' pk=subject.pk %}">Download PDF</a></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block title %} SAGA SMS || School Fees Items List {% endblock %}
+{% block content %}
+<h2>Manage School Fees Items</h2>
+<a href="{% url 'fee_items_new' %}" class="btn btn-primary">Add New Fee Item</a>
+<table class="table mt-3">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Amount</th>
+            <th>Billing Type</th>
+            <th>Term</th>
+            <th>Session</th>
+            <th>Class</th> 
+            <th>Mandatory</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in fee_items %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td>₦{{ item.amount|floatformat:2|intcomma }}</td>
+            <td>{{ item.get_billing_type_display }}</td>
+            <td>{{ item.term }}</td>
+            <td>{{ item.session }}</td>
+            <td>{{ item.program }}</td>
+            <td>{{ item.is_mandatory|yesno:"Yes,No" }}</td>
+            <td>
+                <a href="{% url 'fee_items_edit' item.pk %}" class="btn btn-warning btn-sm">Edit</a>
+                <a href="{% url 'fee_items_delete' item.pk %}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

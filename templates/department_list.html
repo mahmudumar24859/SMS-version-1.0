@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}{{ department.title }}{% endblock %}
+
+{% block content %}
+<br><br>
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <div class="card">
+            <p class="form-title">Select a Class</p>
+            <ul>
+                {% for program in programs %}
+                    <li>
+                        <a href="{% url 'department_user_list' program.pk %}">
+                            {{ program.title }}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+    </div>
+</div>
+
+{% endblock content %}

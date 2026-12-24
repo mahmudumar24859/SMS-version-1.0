@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}{{ department.title }}{% endblock %}
+
+{% block content %}
+
+<div class="table-responsive table-shadow table-light table-striped m-0 mt-5">
+    <div class="p-3">
+        <form action="" method="GET">{% csrf_token %}
+                <div class="form-group">
+                    <select id="departmentDropdown" name="department">
+                        <option value="">Select a Class</option>
+                        {% for program in programs %}
+                            <option value="{{ program.id }}">{{ program.title }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            <input class="btn btn-outline-primary" type="button" value="View Students" onclick="selectDepartment()">
+        </form>
+    </div>
+    <h1 style="text-align: center;">Students in: {{ program.title }}</h1>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>S/N</th>
+                <th> Full Name </th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td> {{ forloop.counter }}.</td>
+                <td><a href="{% url 'generate_student_report' student.id %}" target="_blank">{{ student.student.get_full_name }}</a> </td>
+                <!--<td><a href="{% url 'generate_cumulative_report_pdf' student.id %}" target="_blank">{{ student.student.get_full_name }}</a> </td>-->
+
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+
+<script>
+    function selectDepartment() {
+        var selectedDepartment = document.getElementById('departmentDropdown').value;
+        if (selectedDepartment) {
+        window.location.href = "{% url 'students_in_department' 0 %}".replace('0', selectedDepartment);
+        }
+    }
+</script>
+{% endblock content %}
+

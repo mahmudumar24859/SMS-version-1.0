@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% block title %} {{ title }} | SAGA SMS{% endblock title %}
+{% load static %}
+{% load i18n %}
+{% block content %}
+
+<div id="input-nav"><a href="{% url 'home' %}" class="primary1">Home</a> <i>&rsaquo;</i> {{ user.get_full_name }}</div>
+
+{% if messages %}
+    {% for message in messages %}
+        {% if message.tags == 'error' %}
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i>{{ message }}
+            </div>
+        {% else %}
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>{{ message }}
+            </div>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+{% if request.user.is_superuser %}
+<div class="btn-flex">
+    {% if user.is_student %}
+    <a class="edit-btn" href="{% url 'student_edit' pk=user.id %}">
+        <i class="fas fa-user-edit"></i><span class="mobile-hide">Edit Profile</span>
+    </a>
+    {% endif %}
+    {% if user.is_lecturer %}
+    <a class="edit-btn" href="{% url 'staff_edit' pk=user.id %}">
+        <i class="fas fa-user-edit"></i><span class="mobile-hide">Edit Profile</span>
+    </a>
+    {% endif %}
+    {% if user.is_class_teacher %}
+    <a class="edit-btn" href="{% url 'class_teacher_edit' pk=user.id %}">
+        <i class="fas fa-user-edit"></i><span class="mobile-hide">Edit Profile</span>
+    </a>
+    {% endif %}
+</div>
+{% endif %}
+
+<div class="row justify-content-between">
+
+    <div class="col-md-3 mx-auto">
+        <div class="card">
+            <img src="{{ user.get_picture }}" alt="Profile Picture" class="dashboard-img">
+            <div class="program-description">
+                <p><strong>Last login: </strong>{{ user.last_login|date }}</p>
+                <p><strong>Full Name: </strong>{{ user.get_full_name|title }}</p>
+                <p><strong>Role: </strong>{{ user.get_user_role }}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+
+            {% if user.is_lecturer %}
+            <p class="form-title"><i class="fas fa-book-open"></i>My Subjects</p>
+            <div class="dashboard-description">
+                {% if subjects %}
+                    <div class="flex">
+                        {% for subject in subjects %}
+                            <div class="flex"><a class="edit-btn" href="{{ subject.get_absolute_url }}">{{ subject }}</a></div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                        <div class="text-danger"><i class="far fa-frown"></i>No subject!</div>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <p class="title-info"><i class="fas fa-user"></i>Personal Info</p>
+            <div class="dashboard-description">
+                <p><strong>Surname Name:</strong> {{ user.first_name|title }}</p>
+                <p><strong>Last & Other Name:</strong> {{ user.last_name|title }}</p>
+                <p><strong>Email:</strong> {{ user.email }}</p>
+                <p><strong>ID No.:</strong> {{ user.username }}</p>
+            </div>
+            {% if user.is_student %}
+            <p class="title-info"><i class="fas fa-graduation-cap"></i>Student's Info</p>
+            <div class="dashboard-description">
+                <p><strong>School: </strong>Sheikh Abubakar Gummi Academy</p>
+                <p><strong>Class: </strong>{{ user.department }}</p>
+                
+            </div>
+            {% endif %}
+
+            <p class="title-info"><i class="fas fa-phone-square-alt"></i>Contact Info</p>
+            <div class="dashboard-description">
+                <p><strong>Tel No.:</strong> {{ user.phone }}</p>
+            </div>
+
+            <p class="title-info"><i class="fa fa-calendar-day"></i>Important Dates</p>
+            <div class="dashboard-description">
+                <p><strong>Last login:</strong> {{ user.last_login }}</p>
+                <p><strong>Academic Year:</strong> {{ current_term }} Term {{ current_session }}</p>
+                <p><strong>Registered Date:</strong> {{ user.date_joined|date }}</p>
+            </div>
+
+        </div>
+    </div>
+    <div class="col-md-3 mx-auto"></div>
+
+</div>
+{% endblock content %}

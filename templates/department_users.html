@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}{{ department.title }}{% endblock %}
+
+{% block content %}
+
+    <h1>Students in {{ department.title }}</h1>
+    <form method="GET">{% csrf_token %}
+        <select name="department_name" id="department_name">
+            <option value="">Select a Class</option>
+            {% for department in departments %}
+                <option value="{{ department.title }}">{{ department.title }}</option>
+            {% endfor %}
+        </select>
+
+        <div class="btn-flex">
+            <button title="View Students" type="submit" value="View Students" class="btn btn-primary">View Students</button>
+            <a target="_blank" href="{% url 'generate_pdf_for_department' department.title %}">
+                <span data-toggle="tooltip" title="Print Class Members" class="btn btn-warning">
+                    <i class="far fa-file-pdf"></i>Generat PDF
+                </span>
+            </a>
+        </div>
+    </form>
+
+    <div class="table-responsive table-shadow table-light table-striped m-0 mt-5">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>S/N</th>
+                    <th> ID No. </th>
+                    <th> Full Name </th>
+                    <th> Last Login </th>
+                    <th> Action </th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users_in_department %}
+                <tr>
+                    <td> {{ forloop.counter }}.</td>
+                    <td>{{ user.username.upper }} </td>
+                    <td><a href="{% url 'profile_single' user.id %}">{{ user.get_full_name }}</a></td>
+                    <td>{{ user.last_login }} </td>
+                    {% if request.user.is_superuser %}
+                    <td>
+                        <div class="update-delete">
+                            <a href="{% url 'student_edit' user.pk %}" class="update" title="Edit"><i class="fas fa-edit"></i></a>
+                        </div>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+{% endblock content %}

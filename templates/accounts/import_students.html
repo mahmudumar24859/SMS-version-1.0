@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock title %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% block content %}
+<div id="input-nav">
+    <a href="{% url 'home' %}" class="primary1">Home</a> <i>&rsaquo;</i> 
+    <a href="{% url 'student_list' %}" class="primary1">Students</a> <i>&rsaquo;</i> Import
+</div>
+<br>
+<div class="title-1">
+    <i class="fas fa-user-graduate"></i>Import Students Form
+</div>
+<div class="title-line"></div><br>
+
+{% if messages %}
+    {% for message in messages %}
+        {% if message.tags == 'error' %}
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i>{{ message }}
+            </div>
+        {% else %}
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>{{ message }}
+            </div>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+<form action="" method="POST">{% csrf_token %}
+    <div class="row mb-3">
+        <div class="col-md-6 mr-auto">
+            <div class="card">
+                <p class="form-title">Import Students</p>
+                <div class="p-3">
+                    <div class="form-group">
+                        <b>{{ form.source_program.label }}</b>{{ form.source_program }}
+                        <span class="danger">{{ form.source_program.errors }}</span>
+                    </div>
+                    <div class="form-group">
+                        <b>{{ form.target_program.label }}</b>{{ form.target_program }}
+                        <span class="danger">{{ form.target_program.errors }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <p class="form-title">Students List</p>
+                <div class="p-3">
+                    <input type="text" id="student-search" class="form-control mb-2" placeholder="Search students...">
+                    <button type="button" class="btn btn-secondary mb-2" id="select-all-btn">Select All</button>
+                    <div class="form-group">
+                        <b>{{ form.students.label }}</b>
+                        <div id="students-list">
+                            {{ form.students }}
+                        </div>
+                        <span class="danger">{{ form.students.errors }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <center><input class="btn btn-outline-primary" type="submit" value="Import"></center>
+</form>
+
+<script>
+    // Fetch and display students by selected program
+    document.getElementById('id_source_program').addEventListener('change', function () {
+        var programId = this.value;
+        fetch('/accounts/get_students_by_program/' + programId + '/')
+            .then(response => response.json())
+            .then(data => {
+                var studentsList = document.getElementById('students-list');
+                studentsList.innerHTML = '';
+                data.students.forEach(function(student) {
+                    var checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    checkbox.name = 'students';
+                    checkbox.value = student.id;
+                    checkbox.classList.add('student-checkbox');  // Add class to identify checkboxes
+                    
+                    var label = document.createElement('label');
+                    label.textContent = student.name;
+                    label.classList.add('student-name');  // Add class to identify labels
+
+                    var br = document.createElement('br');
+                    studentsList.appendChild(checkbox);
+                    studentsList.appendChild(label);
+                    studentsList.appendChild(br);
+                });
+            });
+    });
+
+    // Select all checkboxes functionality
+    document.getElementById('select-all-btn').addEventListener('click', function () {
+        var checkboxes = document.querySelectorAll('#students-list input[type="checkbox"]');
+        checkboxes.forEach(function(checkbox) {
+            checkbox.checked = true;
+        });
+    });
+
+    // Search functionality for students
+    document.getElementById('student-search').addEventListener('input', function () {
+        var searchQuery = this.value.toLowerCase();
+        var studentNames = document.querySelectorAll('#students-list .student-name');
+        
+        studentNames.forEach(function(label) {
+            var studentName = label.textContent.toLowerCase();
+            if (studentName.includes(searchQuery)) {
+                label.style.display = 'inline';  // Show the label if it matches the search query
+                label.previousElementSibling.style.display = 'inline';  // Show the corresponding checkbox
+                label.nextElementSibling.style.display = 'inline';  // Show the <br> tag
+            } else {
+                label.style.display = 'none';  // Hide the label if it doesn't match the search query
+                label.previousElementSibling.style.display = 'none';  // Hide the corresponding checkbox
+                label.nextElementSibling.style.display = 'none';  // Hide the <br> tag
+            }
+        });
+    });
+</script>
+
+{% endblock content %}

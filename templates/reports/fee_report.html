@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% load custom_filters %}
+{% block title %} School Fees Report || NUURUL HUDA SMS {% endblock %}
+{% block content %}
+
+<!-- Filter Form -->
+<form method="get" class="form-row mb-4 p-3 bg-light border rounded">
+    <div class="form-group col-md-3">
+        <label for="program" class="font-weight-bold">Class:</label>
+        <select name="program" id="program" class="form-control">
+            <option value="">All Classes</option>
+            {% for program in programs %}
+            <option value="{{ program.id }}" {% if selected_program and program.id == selected_program.id %}selected{% endif %}>
+                {{ program.title }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group col-md-3">
+        <label for="session" class="font-weight-bold">Session:</label>
+        <select name="session" id="session" class="form-control">
+            {% for session in sessions %}
+            <option value="{{ session.id }}" {% if selected_session and session.id == selected_session.id %}selected{% endif %}>
+                {{ session.session }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group col-md-3">
+        <label for="term" class="font-weight-bold">Term:</label>
+        <select name="term" id="term" class="form-control">
+            {% for term in terms %}
+            <option value="{{ term.id }}" {% if selected_term and term.id == selected_term.id %}selected{% endif %}>
+                {{ term.term }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group col-md-3">
+        <label for="payment_status" class="font-weight-bold">Payment Status:</label>
+        <select name="payment_status" id="payment_status" class="form-control">
+            <option value="">All</option>
+            <option value="paid" {% if payment_status == 'paid' %}selected{% endif %}>Paid</option>
+            <option value="partial" {% if payment_status == 'partial' %}selected{% endif %}>Partial Payment</option>
+            <option value="unpaid" {% if payment_status == 'unpaid' %}selected{% endif %}>Not Paid</option>
+        </select>
+    </div>
+
+    <div class="form-group col-md-3">
+        <label for="has_discount" class="font-weight-bold">Discount Status:</label>
+        <select name="has_discount" id="has_discount" class="form-control">
+            <option value="">All Students</option>
+            <option value="yes" {% if has_discount == 'yes' %}selected{% endif %}>Has Discount</option>
+            <option value="no" {% if has_discount == 'no' %}selected{% endif %}>No Discount</option>
+        </select>
+    </div>
+
+    <div class="form-group col-md-3">
+        <label for="has_scholarship" class="font-weight-bold">Scholarship:</label>
+        <select name="has_scholarship" id="has_scholarship" class="form-control">
+            <option value="">All Students</option>
+            <option value="yes" {% if has_scholarship == 'yes' %}selected{% endif %}>Yes</option>
+            <option value="no" {% if has_scholarship == 'no' %}selected{% endif %}>No</option>
+        </select>
+    </div>
+
+    <!-- Filter and PDF buttons -->
+    <div class="form-group col-md-12 d-flex justify-content-between align-items-end">
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-filter"></i> Filter Report
+        </button>
+        <a href="{% url 'fee_report_pdf' %}?program={{ selected_program.id }}&session={{ selected_session.id }}&term={{ selected_term.id }}&payment_status={{ payment_status }}&has_discount={{ has_discount }}&has_scholarship={{ has_scholarship }}" class="btn btn-danger">
+            <i class="fas fa-file-pdf"></i> Generate PDF
+        </a>
+    </div>
+</form>
+
+<!-- Table for Report -->
+<div class="table-responsive">
+    <table class="table table-bordered table-hover">
+        <thead class="thead-light">
+            <tr>
+                <th>S/N</th>
+                <th>Student</th>
+                <th>Total Fee (₦)</th>
+                <th>Discounted Fee (₦)</th>
+                <th>Paid (₦)</th>
+                <th>Outstanding Balance (₦)</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for data in report_data %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ data.student.get_full_name }}</td>
+                    <td>₦{{ data.total_original_amount|floatformat:2 }}</td>
+                    <td>₦{{ data.total_discounted_amount|floatformat:2 }}</td>
+                    <td>₦{{ data.total_paid_amount|floatformat:2 }}</td>
+                    <td>₦{{ data.balance_outstanding|floatformat:2 }}</td>
+                    <td>
+                        {% if data.total_discounted_amount == data.total_paid_amount and data.balance_outstanding == 0 %}
+                            <span class="badge badge-success">Paid</span>
+                        {% elif data.total_paid_amount > 0 and data.total_paid_amount < data.total_discounted_amount %}
+                            <span class="badge badge-warning">Partial Payment</span>
+                        {% else %}
+                            <span class="badge badge-danger">Not Paid</span>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="1"></td>
+                <td><strong>Total</strong></td>
+                <td><strong>₦{{ total_original_amount|floatformat:2 }}</strong></td>
+                <td><strong>₦{{ total_discounted_amount|floatformat:2 }}</strong></td>
+                <td><strong>₦{{ total_paid_amount|floatformat:2 }}</strong></td>
+                <td><strong>₦{{ balance_outstanding|floatformat:2 }}</strong></td>
+                <td colspan="1"></td> <!-- Empty column for status -->
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+{% endblock %}

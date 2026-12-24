@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}{{ program.title }}{% endblock %}
+
+{% block content %}
+{% if messages %}
+    {% for message in messages %}
+        {% if message.tags == 'error' %}
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i>{{ message }}
+            </div>
+        {% else %}
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>{{ message }}
+            </div>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+<div class="table-responsive table-shadow table-light table-striped m-0 mt-5">
+    <!-- Form to wrap the student list and checkboxes -->
+    <form action="{% url 'send_student_cummulative_results' %}" method="post" id="emailForm">
+        {% csrf_token %}
+        <div class="p-3">
+            <select id="departmentDropdown" name="department">
+                <option value="">Select a Class</option>
+                {% for program in programs %}
+                    <option value="{{ program.id }}">{{ program.title }}</option>
+                {% endfor %}
+            </select>
+            <input class="btn btn-outline-primary" type="button" value="View Students" onclick="selectDepartment()">
+        </div>
+
+        <h1 style="text-align: center;">Students in: {{ program.title }}</h1>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Select All <input type="checkbox" id="selectAll"></th>
+                    <th>S/N</th>
+                    <th>Full Name</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                    <tr>
+                        <td><input type="checkbox" name="selected_students" value="{{ student.id }}"></td>
+                        <td>{{ forloop.counter }}.</td>
+                        <td>{{ student.student.get_full_name }}</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Button to trigger email functionality -->
+        <button type="button" class="btn btn-primary" id="emailSelected">Email Selected</button>
+    </form>
+</div>
+
+<script>
+    // Add JavaScript for handling checkboxes and email functionality
+    document.addEventListener("DOMContentLoaded", function () {
+        const selectAllCheckbox = document.getElementById("selectAll");
+        const checkboxes = document.querySelectorAll('input[name="selected_students"]');
+        const emailSelectedButton = document.getElementById("emailSelected");
+
+        // Add event listener for select all checkbox
+        selectAllCheckbox.addEventListener("change", function () {
+            checkboxes.forEach((checkbox) => {
+                checkbox.checked = selectAllCheckbox.checked;
+            });
+        });
+
+        // Add event listener for email selected button
+        emailSelectedButton.addEventListener("click", function () {
+            const form = document.getElementById("emailForm");
+            form.submit();
+        });
+    });
+</script>
+
+{% endblock content %}

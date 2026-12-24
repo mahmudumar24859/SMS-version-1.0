@@ -1,0 +1,116 @@
+{% load custom_filters %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>School Fees Payment Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding-top: 8px; }
+        th { background-color: #f2f2f2; }
+
+        /* Styling for the header table */
+        .header-table { width: 100%; border: none; }
+        .header-table td { vertical-align: middle; border: none; }
+        .header-table img { width: 150px; height: auto; } /* Increased logo size */
+        .header-text { text-align: left; }
+        h1 { font-size: 26px; margin: 0; }
+        .motto { font-style: italic; font-size: 16px; margin: 2px 0 0; }
+
+        h2 { text-align: center; font-size: 22px;}
+        h3 { text-align: left; font-size: 16px; }
+
+        /* Styling for the filter information */
+        .info-table { width: 100%; border: none; margin-bottom: 20px; }
+        .info-table td { width: 50%; vertical-align: top; padding: 5px; border: none; }
+
+        /* Footer date and time styling */
+        .footer { margin-top: 40px; font-size: 14px; text-align: center; }
+    </style>
+</head>
+<body>
+    <!-- Table layout to place the logo and the heading side by side -->
+    <table class="header-table">
+        <tr>
+            <!-- Logo in the first column -->
+            <td style="width: 150px;"> <!-- Adjusted width to match the increased logo size -->
+                <img src="/home/sagasms/SAGASMS/static/img/saga.jpg" alt="School Logo">
+            </td>
+            <!-- Text in the second column -->
+            <td class="header-text">
+                <h1>NUURUL HUDA ISLAMIC SCHOOLS</h1>
+                <p class="motto">MOTTO: LIGHT & GUIDANCE</p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Fee Report Title -->
+    <h2>School Fees Payment Report</h2>
+
+    <!-- Filters Summary placed in two columns -->
+    <table class="info-table">
+        <tr>
+            <td>
+                <h3>Class: {{ selected_program|default:"All Programs" }}</h3>
+                <h3>Session: {{ selected_session|default:"All Sessions" }}</h3>
+            </td>
+            <td>
+                <h3>Term: {{ selected_term|default:"All Terms" }}</h3>
+                <h3>Payment Status: {{ payment_status|default:"All" }}</h3>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Report Table -->
+    <table>
+        <thead>
+            <tr>
+                <th>S/N</th>
+                <th>Student</th>
+                <th>Total Original Amount</th>
+                <th>Total Discounted Amount</th>
+                <th>Total Paid Amount</th>
+                <th>Balance Outstanding</th>
+                <th>Has Scholarship</th>
+                <th>Has Discount</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in report_data %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ entry.student.get_full_name }}</td>
+                    <td>N{{ entry.total_original_amount|floatformat:2 }}</td>
+                    <td>N{{ entry.total_discounted_amount|floatformat:2 }}</td>
+                    <td>N{{ entry.total_paid_amount|floatformat:2 }}</td>
+                    <td>N{{ entry.balance_outstanding|floatformat:2 }}</td>
+                    <td>{{ entry.has_scholarship|yesno:"Yes,No" }}</td>
+                    <td>{{ entry.has_discount|yesno:"Yes,No" }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="7">No data available</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="1"></td>
+                <td><strong>Total</strong></td>
+                <td><strong>N{{ total_original_amount|floatformat:2 }}</strong></td>
+                <td><strong>N{{ total_discounted_amount|floatformat:2 }}</strong></td>
+                <td><strong>N{{ total_paid_amount|floatformat:2 }}</strong></td>
+                <td><strong>N{{ balance_outstanding|floatformat:2 }}</strong></td>
+                <td><strong>{{ has_scholarship }}</strong></td>
+                <td><strong>{{ has_discount }}</strong></td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <!-- Footer section for date and time -->
+    <div class="footer">
+        <p>Report generated on: {% now "F j, Y, g:i a" %}</p>
+    </div>
+</body>
+</html>

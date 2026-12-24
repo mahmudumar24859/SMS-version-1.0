@@ -1,0 +1,58 @@
+{% extends 'registration/registration_base.html' %}
+{% block title %}SKOOM PORTAL - Login{% endblock title %}
+{% load crispy_forms_tags %}
+{% block content %}
+
+<div class="container vh-100 d-flex align-items-center justify-content-center">
+  <div class="row shadow-lg rounded-3 overflow-hidden" style="max-width: 900px; width: 100%;">
+
+    <!-- Right Section - School Logo & Details -->
+    <div
+      class="col-md-6 bg-success text-white p-4 d-flex flex-column align-items-center justify-content-center text-center">
+      <img src="/static/img/nurul_huda_logo.jpg" alt="School Logo" class="img-fluid mb-3" style="max-width: 150px;">
+      <h3 class="fw-bold">NUURUL HUDAA ISLAMIC SCHOOLS</h3>
+      <p class="mb-0"><i class="fas fa-map-marker-alt"></i> Block 15-k, 221 Road, Gwarinpa II Estate, Abuja, F.C.T, Nigeria</p>
+      <p><i class="fas fa-phone"></i> +234 703 130 4545</p>
+    </div>
+
+    <!-- Left Section - Login Form -->
+    <div class="col-md-6 bg-white p-4">
+      <div class="text-center mb-3">
+        <h4 class="fw-bold text-success"><i class="fas fa-lock"></i> Sign in</h4>
+      </div>
+
+      <form action="" method="POST" id="login-form">
+        {% csrf_token %}
+        <div class="form-group mb-3">
+          <label for="username_id"><i class="fas fa-address-card"></i> ID Number</label>
+          <input type="text" name="username" id="username_id" class="form-control" required>
+          <div id="message-wrapper"></div>
+        </div>
+        <div class="form-group mb-3">
+          <label for="password_id"><i class="fas fa-key"></i> Password</label>
+          <input type="password" name="password" id="password_id" class="form-control" required>
+        </div>
+
+        {% if form.errors %}
+        <div class="text-danger mb-2"><i class="fas fa-exclamation-circle"></i> Invalid ID & Password.</div>
+        {% endif %}
+
+        <button type="submit" class="btn btn-success w-100" id="login-btn">
+          <i class="fas fa-sign-in-alt"></i> SIGN IN
+        </button>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+{% endblock content %}
+
+{% block js %}
+<script>
+  $('#login-form').submit(function () {
+    $('#login-btn').addClass('disabled');
+    $('#login-btn').html(`<i class="fas fa-sign-in-alt"></i> Signing you in . . .`);
+  });
+</script>
+{% endblock %}

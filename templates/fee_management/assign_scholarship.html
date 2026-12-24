@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Assign Scholarship{% endblock %}
+
+{% block content %}
+<h2>Assign Scholarship to {{ student }}</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Assign Scholarship</button>
+</form>
+{% endblock %}

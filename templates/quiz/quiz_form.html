@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div id="input-nav"><a href="{% url 'home' %}" class="primary1">Home</a> <i>&rsaquo;</i>
+    <a href="{% url 'program_detail' subject.program.id %}" class="primary1"> {{ subject.program }}</a> <i>&rsaquo;</i>
+    <a href="{{ subject.get_absolute_url }}" class="primary1">{{ subject }}</a> <i>&rsaquo;</i>
+    <a href="{% url 'quiz_index' subject.slug %}" class="primary1">Quizzes</a> <i>&rsaquo;</i> Add Quiz</div>
+
+<div class="container">
+    <div class="header-title-xl text-center">Quiz form for {{ subject }}</div>
+    <div class="title-line mb-5"></div>
+
+    <form action="" method="POST">{% csrf_token %}
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card p-2">
+                    <div class="form-group" hidden>
+                        <label for="subject">{{ form.subject.label }}</label><br> {{ form.subject }}
+                        <span class="danger">{{ form.subject.errors }}</span>
+                        <span class="danger">{{ form.subject.errors }}</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">{{ form.category.label }}</label> {{ form.category }}
+                        <span class="danger">{{ form.category.errors }}</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="title">{{ form.title.label }}</label>
+                        {{ form.title }}
+                    </div>
+                    <div class="form-group">
+                        <label for="pass_mark">{{ form.pass_mark.label }}</label>
+                        {{ form.pass_mark }}
+                        <span class="danger">{{ form.pass_mark.errors }}</span>
+                        <small class="d-block text-muted">Percentage required to pass exam.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">{{ form.description.label }}</label><br>
+                        {{ form.description }}
+                        <span class="danger">{{ form.description.errors }}</span>
+                        <small class="d-block text-muted">a description of the quiz</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card p-3">
+                    <div class="form-group" hidden>
+                        <label for="questions">{{ form.questions.label }}</label><br> {{ form.questions }}
+                        <span class="danger">{{ form.questions.errors }}</span>
+                        <small class="d-block text-muted">Hold down "Control", or "Command" on a Mac, to select more than one.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="random_order">{{ form.random_order.label }}</label>
+                        {{ form.random_order }}
+                        <span class="danger">{{ form.random_order.errors }}</span>
+                        <small class="d-block text-muted">Display the questions in a random order or as they are set?</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="answers_at_end">{{ form.answers_at_end.label }}</label>
+                        {{ form.answers_at_end }}
+                        <span class="danger">{{ form.answers_at_end.errors }}</span>
+                        <small class="d-block text-muted">Correct answer is NOT shown after question. Answers displayed at the end.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="exam_paper">{{ form.exam_paper.label }}</label>
+                        {{ form.exam_paper }}
+                        <span class="danger">{{ form.exam_paper.errors }}</span>
+                        <small class="d-block text-muted">If yes, the result of each attempt by a user will be stored. Necessary for marking.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="single_attempt">{{ form.single_attempt.label }}</label>
+                        {{ form.single_attempt }}
+                        <span class="danger">{{ form.single_attempt.errors }}</span>
+                        <small class="d-block text-muted">If yes, only one attempt by a user will be permitted. Non users cannot sit this exam.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <center>
+            <button class="btn btn-lg btn-primary my-4" id="{% if form.is_valid %}btn-transition{% endif %}" type="submit">Save & Continue</button>
+        </center>
+    </form>
+</div>
+
+{% endblock %}
+
+{% block js %}
+<script>
+    const transitionButton = document.getElementById('btn-transition');
+    transitionButton.addEventListener('click', () => {
+        document.getElementById('card-transition').style.animation = 'card-transition 5s ease-in-out forwards';
+    })
+</script>
+{% endblock js %}

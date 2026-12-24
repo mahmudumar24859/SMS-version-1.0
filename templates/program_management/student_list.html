@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %} Manage School Fees || SAGA SMS {% endblock %}
+{% block content %}
+
+<div id="input-nav"><a href="{% url 'home' %}" class="primary1">Home</a> <i>&rsaquo;</i> Students</div>
+
+
+<div class="title-1">
+    <i class="fas fa-user-graduate"></i> {{ students.first.student.department }} Students
+    
+</div>
+<div class="title-line"></div>
+
+{% if messages %}
+    {% for message in messages %}
+        {% if message.tags == 'error' %}
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i>{{ message }}
+            </div>
+        {% else %}
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>{{ message }}
+            </div>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+
+<div class="table-responsive table-shadow table-light table-striped m-0 mt-5">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>S/N</th>
+                <th> Admin No. </th>
+                <th> Full Name </th>
+                <th> Manage Discount </th>
+                <th> Assign Scholarship </th>
+                <th> Manage School Fees </th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td> {{ forloop.counter }}.</td>
+                <td>{{ student.student.username }} </td>
+                <td>{{ student.student.get_full_name }}</td>
+                <td><a href="{% url 'update_student_discount' student.pk %}">Update Discount</a> </td>
+                <td><a href="{% url 'assign_scholarship' student.id %}">Assign Scholarship</a></td>
+                <td><a href="{% url 'manage_student_school_fees' student.pk %}">Update School Fees</a></td>
+
+                
+                </tr>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

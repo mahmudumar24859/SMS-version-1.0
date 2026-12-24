@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %} SAGA SMS {{ program.title }}{% endblock %}
+
+{% block content %}
+
+    <h1>Students in {{ program.title }}</h1>
+    <a href="{% url 'program_user_list_pdf' program.pk %}" class="btn btn-primary mb-3">Download PDF</a>
+    <div class="table-responsive table-shadow table-light table-striped m-0 mt-5">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>S/N</th>
+                    <th> ID No. </th>
+                    <th> Full Name </th>
+                    <th> Email </th>
+                    <th>Last login</th>
+                    <th> Action </th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td> {{ forloop.counter }}.</td>
+                    <td>{{ user.username.upper }} </td>
+                    <td><a href="{% url 'profile_single' user.id %}">{{ user.get_full_name }}</a></td>
+                    <td>{{ user.email.lower }} </td>
+                    <td>{{ user.last_login }} </td>
+                    {% if request.user.is_superuser %}
+                    <td>
+                        <div class="update-delete">
+                            <a href="{% url 'student_edit' user.pk %}" class="update" title="Edit"><i class="fas fa-edit"></i></a>
+                        </div>
+                    </td>
+                    {% endif %}    
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+{% endblock content %}

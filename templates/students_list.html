@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="table-responsive table-shadow table-light table-striped m-0 mt-5">
+    <h3 style="text-align: center;">Student List</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>S/NO</th>
+                <th>Name</th>
+                <th>Class</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ student.student.get_full_name }}</td>
+            <td>{{ student.student.department }}</td>
+            <td><a href="{% url 'student_detail' student.id %}">View Details</a></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock content %}

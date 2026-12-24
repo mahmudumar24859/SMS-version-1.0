@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}{{ department.title }}{% endblock %}
+
+{% block content %}
+
+<div class="table-responsive table-shadow table-light table-striped m-0 mt-5">
+  <h3 style="text-align: center;">Subjects for Student: {{ student.student.get_full_name }}</h3>
+  <table class="table">
+      <thead>
+          <tr>
+            <th>Subject</th>
+            <th>C_A</th>
+            <th>Exam</th>
+            <th>Total</th>
+            <th>Grade</th>
+            <th>POS</th>
+            <th>Low in Class</th>
+            <th>High in Class</th>
+            <th>Class Ave</th>
+            <th>Out of</th>
+            <th>Comment</th>
+          </tr>
+      </thead>
+      <tbody>
+        {% for data in subject_data %}
+        <tr>
+          <td>{{ data.subject.title }}</td>
+          <td>{{ data.c_a }}</td>
+          <td>{{ data.exam }}</td>
+          <td>{{ data.total }}</td>
+          <td>{{ data.grade }}</td>
+          <td>{{ data.position }}</td>
+          <td>{{ data.subject_lowest_score }}</td>
+          <td>{{ data.subject_highest_score }}</td>
+          <td>{{ data.subject_class_average|floatformat:2 }}</td>
+          <td>{{ data.total_students }}</td>
+          <td>{{ data.comment }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+  </table>
+  <h2>Total Score Sum: {{ total_score_sum|floatformat:2 }}</h2>
+  <h2>Total Score Average: {{ total_score_average|floatformat:2 }}</h2>
+  <h2>Class Average: {{ class_average|floatformat:2 }}</h2>
+  <h2>Lowest in Class: {{ lowest_in_class|floatformat:2 }}</h2>
+  <h2>Highest in Class: {{ highest_in_class|floatformat:2 }}</h2>
+</div>
+
+{% endblock content %}
+

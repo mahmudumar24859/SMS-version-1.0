@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}{{ department.title }}{% endblock %}
+
+{% block content %}
+{% if messages %}
+    {% for message in messages %}
+        {% if message.tags == 'error' %}
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i>{{ message }}
+            </div>
+        {% else %}
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>{{ message }}
+            </div>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+<br><br>
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <div class="card">
+            <p class="form-title">Select a Class</p>
+            <div class="p-3">
+                <form action="" method="GET">{% csrf_token %}
+                        <div class="form-group">
+                            <select id="departmentDropdown" name="department">
+                                <option value="">Select a Class</option>
+                                {% for program in programs %}
+                                    <option value="{{ program.id }}">{{ program.title }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    <input class="btn btn-outline-primary" type="button" value="View Students" onclick="selectDepartment()">
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    function selectDepartment() {
+        var selectedDepartment = document.getElementById('departmentDropdown').value;
+        if (selectedDepartment) {
+        window.location.href = "{% url 'students_in_class_cummulative' 0 %}".replace('0', selectedDepartment);
+        }
+    }
+</script>
+{% endblock content %}

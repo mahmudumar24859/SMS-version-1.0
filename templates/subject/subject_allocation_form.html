@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock title %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% block content %}
+<div id="input-nav">
+    <a href="{% url 'home' %}" class="primary1">Home</a> <i>&rsaquo;</i> 
+    <a href="{% url 'subject_allocation_view' %}" class="primary1">Allocations</a> <i>&rsaquo;</i> Add
+</div>
+<br>
+
+{% if messages %}
+    {% for message in messages %}
+        {% if message.tags == 'error' %}
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i>{{ message }}
+            </div>
+        {% else %}
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>{{ message }}
+            </div>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+
+
+<!-- Submit Form -->
+<form action="" method="POST" id="subject-allocation-form">{% csrf_token %}
+    <div class="row">
+        <!-- Teacher Selection (Left Column) -->
+        <div class="col-md-6">
+            <div class="card">
+                <p class="form-title">Select Teachers</p>
+                <div class="p-3">
+                    <!-- Search bar for teachers -->
+                    <input type="text" id="teacher-search" class="form-control mb-2" placeholder="Search teachers...">
+                    <div class="form-group">
+                        <div id="teachers-list">
+                            {% for teacher in form.teacher.field.queryset %}
+                                <div>
+                                    <input type="checkbox" name="teacher" value="{{ teacher.id }}" class="teacher-checkbox">
+                                    <label class="teacher-name">{{ teacher.get_full_name }} - {{ teacher.username }}</label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <span class="danger">{{ form.teacher.errors }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Subjects Selection (Right Column) -->
+        <div class="col-md-6">
+            <div class="card">
+                <p class="form-title">Select Subjects</p>
+                <div class="p-3">
+                    <!-- Search bar for subjects -->
+                    <input type="text" id="subject-search" class="form-control mb-2" placeholder="Search subjects...">
+                    <div class="form-group">
+                        <div id="subjects-list">
+                            {% for subject in form.subjects %}
+                                <div>
+                                    {{ subject.tag }}  <!-- Render each subject's checkbox -->
+                                    <label>{{ subject.choice_label }}</label>  <!-- Render each subject's label -->
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <span class="danger">{{ form.subjects.errors }}</span>
+                    </div>
+    
+                    <input class="btn btn-outline-primary" type="submit" value="Save">
+    
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script>
+    // Teacher search functionality
+    document.getElementById('teacher-search').addEventListener('input', function () {
+        var searchQuery = this.value.toLowerCase();
+        var teacherLabels = document.querySelectorAll('#teachers-list .teacher-name');
+        
+        teacherLabels.forEach(function(label) {
+            var teacherName = label.textContent.toLowerCase();
+            var checkbox = label.previousElementSibling; // Get the checkbox before the label
+            if (teacherName.includes(searchQuery)) {
+                label.parentElement.style.display = 'block';  // Show the entire div if it matches the search query
+            } else {
+                label.parentElement.style.display = 'none';  // Hide the entire div if it doesn't match the search query
+            }
+        });
+    });
+
+    // Subject search functionality
+    document.getElementById('subject-search').addEventListener('input', function () {
+        var searchQuery = this.value.toLowerCase();
+        var subjectLabels = document.querySelectorAll('#subjects-list label');
+        
+        subjectLabels.forEach(function(label) {
+            var subjectName = label.textContent.toLowerCase();
+            var checkbox = label.previousElementSibling; // Get the checkbox before the label
+            if (subjectName.includes(searchQuery)) {
+                label.parentElement.style.display = 'block';  // Show the entire div if it matches the search query
+            } else {
+                label.parentElement.style.display = 'none';  // Hide the entire div if it doesn't match the search query
+            }
+        });
+    });
+</script>
+
+{% endblock content %}
